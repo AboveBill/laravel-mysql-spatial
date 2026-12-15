@@ -127,7 +127,7 @@ class GeometryCollection extends Geometry implements IteratorAggregate, ArrayAcc
     public static function fromJson($geoJson)
     {
         if (is_string($geoJson)) {
-            $geoJson = GeoJson::jsonUnserialize(json_decode($geoJson));
+            $geoJson = GeoJson::jsonUnserialize(json_decode($geoJson, true));
         }
 
         if (!is_a($geoJson, FeatureCollection::class)) {

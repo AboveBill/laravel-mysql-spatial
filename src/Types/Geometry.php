@@ -97,7 +97,7 @@ abstract class Geometry implements GeometryInterface, Jsonable, \JsonSerializabl
     public static function fromJson($geoJson)
     {
         if (is_string($geoJson)) {
-            $geoJson = GeoJson::jsonUnserialize(json_decode($geoJson));
+            $geoJson = GeoJson::jsonUnserialize(json_decode($geoJson, true));
         }
 
         if ($geoJson->getType() === 'FeatureCollection') {

@@ -49,7 +49,7 @@ class MultiPoint extends PointCollection
     public static function fromJson($geoJson)
     {
         if (is_string($geoJson)) {
-            $geoJson = GeoJson::jsonUnserialize(json_decode($geoJson));
+            $geoJson = GeoJson::jsonUnserialize(json_decode($geoJson, true));
         }
 
         if (!is_a($geoJson, GeoJsonMultiPoint::class)) {
